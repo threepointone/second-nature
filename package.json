@@ -1,0 +1,12 @@
+{
+  "name": "second-nature",
+  "version": "1.0.0",
+  "private": true,
+  "description": "139 patterns that make games feel good, each one animated.",
+  "scripts": {
+    "build": "node build.js",
+    "check": "npm run build && cf deploy ./dist --dry-run",
+    "deploy": "npm run build && cf deploy ./dist"
+  },
+  "devDependencies": { "cf": "^1.4.0" }
+}

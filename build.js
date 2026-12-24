@@ -1,0 +1,12 @@
+process.chdir(__dirname);
+const fs=require('fs'),D=require('./src/data.js'),rd=f=>fs.readFileSync('src/'+f,'utf8');
+const sh=rd('shared.js'),{slug,guide}=new Function(sh+';return{slug,guide}')();
+const all=D.flatMap(c=>c.p),ids=all.map(p=>slug(p[0]));if(new Set(ids).size!==ids.length)throw 'dup';
+const app=rd('app.js'),g=eval('('+app.match(/const GENRES=(\{[\s\S]*?\n\});/)[1]+')');for(const k in g)g[k].forEach(i=>{if(!ids.includes(i))throw k+i});for(const m of app.match(/FEEL=\{(.*?)\}/)[1].matchAll(/'([a-z0-9-]{6,})':/g))if(!ids.includes(m[1]))throw m[1];
+fs.mkdirSync('dist',{recursive:true});
+fs.writeFileSync('dist/index.html',rd('index.html').replaceAll('%%N%%',all.length).replace('%%DATA%%',()=>JSON.stringify(D).replace(/</g,'\\u003c').replace(/\},\{"c"/g,'},\n{"c"').replace(/\],\["/g,'],\n["')));
+fs.writeFileSync('dist/kit.js',[sh,rd('art.js'),rd('scenes1.js'),rd('scenes2.js'),rd('scenes3.js'),rd('engine.js'),rd('game.js')].join('\n'));fs.writeFileSync('dist/app.js',app);
+fs.writeFileSync('dist/SKILL.md','---\nname: second-nature\ndescription: Patterns, starting values and a review method for making games feel good to play. Use when building, reviewing or polishing any game.\n---\n\n'+guide(D));
+fs.writeFileSync('dist/patterns.json',JSON.stringify(D.flatMap(c=>c.p.map(p=>({id:slug(p[0]),category:c.c,name:p[0],feels_like:p[1],build:p[2],start_with:p[3],seen_in:p[4],take_care:p[5],effort:p[6]}))),null,1));
+fs.copyFileSync('dist/SKILL.md','skills/second-nature/SKILL.md');fs.cpSync('public','dist',{recursive:true});
+for(const f of fs.readdirSync('dist'))console.log(f,fs.statSync('dist/'+f).size);

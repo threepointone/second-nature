@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Nature</title>
+<meta name="description" content="%%N%% patterns that make games feel good, each shown as a looping pixel-art scene, without the trick and then with it. Starring Scully.">
+<meta name="theme-color" content="#17131f">
+<link rel="canonical" href="https://secondnature.sunilpai.dev/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://secondnature.sunilpai.dev/">
+<meta property="og:title" content="Second Nature">
+<meta property="og:description" content="%%N%% patterns that make games feel good, each shown as a looping pixel-art scene, without the trick and then with it. Starring Scully.">
+<meta property="og:image" content="https://secondnature.sunilpai.dev/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scully the corgi in a pixel-art level at dusk, under the title Second Nature">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--page:#17131f;--ink:#efe6d6;--mute:#b0a2b8;--soft:#231c2e;--hot:#ee6e78;--on:#17131f;--line:#3b3149;--gold:#f0bf4a;--px:"Jersey 10","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:.92;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(40px,5.6vw,68px)}p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}canvas{display:block;width:100%;image-rendering:pixelated}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1320px;margin:auto}.lead{margin-top:14px;font-size:clamp(17px,1.5vw,19px)}
+button{font:700 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:10px 18px 13px;border:0;border-radius:2px;background:var(--hot);color:var(--on);cursor:pointer;box-shadow:inset 0 -3px 0 #0003;transition:filter .12s}
+button:hover{filter:brightness(1.07)}button:active{translate:0 2px;box-shadow:inset 0 -1px 0 #0003}
+button.q{padding-block:11px;background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}button.g{background:var(--gold);color:#17131f}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot);margin:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{overflow-wrap:break-word}</style></head><body>
+
+<style>
+#top{position:relative;min-height:clamp(600px,94svh,900px);background:#3a4a6b;color:#fbf1de;overflow:hidden}
+#sky{position:absolute;inset:0;height:100%}
+#top .in{position:relative;padding:18px max(5vw,16px) 200px;max-width:calc(1320px + 10vw);pointer-events:none}#top a,#top button{pointer-events:auto}
+nav{display:flex;align-items:center;gap:24px;font-weight:700}#logo{display:flex;align-items:center;gap:12px;margin-right:auto;font:400 30px/1 var(--px);text-decoration:none}#menu{flex:none}#face{width:39px;height:42px;flex:none}
+#links{display:flex;gap:28px}#links a{text-decoration:none;padding:11px 0}#links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}#menu{display:none}
+#top h1{font-size:clamp(62px,9vw,128px);margin-top:clamp(20px,5vh,56px);max-width:16ch;line-height:.86;text-shadow:0 5px 0 #17131f66}h1,.ban h2,#logo,#menu{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#top p{margin-top:24px;font-size:clamp(17px,1.6vw,21px);font-weight:600;max-width:40ch}
+#cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}#cta a{display:flex;align-items:center;justify-content:center;line-height:1.2;text-decoration:none;font-weight:700;border-radius:2px;padding:15px 22px 19px;background:var(--gold);color:#17131f;box-shadow:inset 0 -4px 0 #0004}#cta a+a{background:#17131fd9;color:#fbf1de;box-shadow:inset 0 -4px 0 #0006}
+@media(max-width:700px){#top{min-height:0}#top .in{padding:0 max(5vw,16px) 290px}
+nav{position:relative;z-index:3;margin-inline:calc(-1*max(5vw,16px));padding:8px max(5vw,16px);background:#17131f}#logo{font-size:clamp(23px,7.2vw,30px)}nav{gap:12px}
+#menu{display:block;pointer-events:auto}#links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#17131f;border-top:2px solid var(--line);padding:4px max(5vw,16px) 12px;box-shadow:0 10px 0 #17131f55}nav.open #links{display:flex}#links a{padding:14px 0;font-size:18px}#links a+a{border-top:1px solid var(--line)}
+#top h1{font-size:clamp(50px,16.6vw,100px);margin-top:34px}#top p{font-size:17px;margin-top:20px}#cta{flex-direction:column;align-items:stretch}}
+</style>
+<header id="top"><canvas id="sky" role="img" aria-label="Scully, a corgi in a red scarf, runs and jumps through a golden canyon"></canvas>
+<div class="in"><nav aria-label="Page"><a id="logo" href="#top"><canvas id="face" width="13" height="14"></canvas>Second Nature</a><button id="menu" class="q" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="#patterns">Patterns</a><a href="#play">Play a level</a><a href="#nineties">Why the 90s</a><a href="#agents">For coding agents</a></div></nav>
+<h1>What makes a game feel good</h1>
+<p>%%N%% patterns, every one of them moving. See each game moment without the trick, then with it.</p>
+<div id="cta"><a href="#patterns">Watch the patterns</a><a href="#agents">Give them to my agent</a></div></div></header>
+
+<style>
+#worlds{padding-bottom:clamp(20px,3vw,36px)}
+#map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:28px}
+#map a{position:relative;display:block;text-decoration:none;font-weight:700;line-height:1.25}#map canvas{aspect-ratio:16/11;border-radius:2px;margin-bottom:8px;transition:translate .16s}#map a:hover canvas{translate:0 -4px}#map small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){#map{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:6px max(5vw,16px) 10px;scroll-padding-left:max(5vw,16px)}#map a{flex:0 0 148px;scroll-snap-align:start}}
+#tool{position:sticky;top:0;z-index:4;background:var(--page);padding:12px max(5vw,16px);border-bottom:2px solid var(--line)}
+#tool .in{display:flex;gap:12px;align-items:center}
+#q{flex:1;min-height:48px;font:700 16px "Hanken Grotesk",system-ui,sans-serif;padding:8px 16px;border:2px solid var(--ink);border-radius:2px;background:var(--page);color:var(--ink)}#q::placeholder{color:var(--mute);opacity:1}
+#gen{min-height:48px;max-width:230px;font:700 16px "Hanken Grotesk",system-ui,sans-serif;border:2px solid var(--ink);border-radius:2px;background:var(--page);color:var(--ink);padding:8px 10px}
+#cnt{font-weight:700;white-space:nowrap}@media(max-width:700px){#cnt{display:none}#gen{max-width:148px}}
+.world{padding-top:clamp(34px,5vw,64px)}
+.ban{position:relative;overflow:hidden}.ban canvas{position:absolute;inset:0;height:100%}
+.ban div{position:relative;min-height:clamp(200px,19vw,260px);padding:clamp(22px,3vw,38px) max(5vw,16px) 64px}@media(max-width:700px){.ban div{padding-bottom:128px}}.ban div>*{max-width:1320px;margin-inline:auto}.ban{color:#fbf1de}.ban h2{font-size:clamp(48px,7vw,96px);text-shadow:0 4px 0 #17131f70}.ban p{text-shadow:0 1px 6px #17131fcc}.ban p{font-weight:700;font-size:clamp(16px,1.5vw,19px);margin-top:8px}.ban p span{display:block;max-width:44ch}dialog:focus-visible{outline:0}
+.ps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(16px,2vw,28px);padding:clamp(24px,3vw,40px) max(5vw,16px) 0;max-width:calc(1320px + 10vw);margin:auto}
+.pt{grid-column:span 2;display:flex;flex-direction:column}.pt.wide{grid-column:span 3}.pt.full{grid-column:span 6}
+@media(max-width:1000px){.pt,.pt.wide,.pt.full{grid-column:span 3}}@media(max-width:640px){.pt,.pt.wide,.pt.full{grid-column:span 6}}
+.vis{display:block;width:100%;padding:0;border-radius:2px;overflow:hidden;background:#170a22;box-shadow:none;aspect-ratio:200/142;position:relative}.vis canvas{height:100%}.vis:hover{filter:none}@media(hover:hover){.vis:hover{outline:3px solid var(--hot);outline-offset:2px}}
+.pt header{display:flex;gap:12px;align-items:flex-start;margin-top:12px}.pt h3{flex:1;font:400 28px/1 var(--px)}.pt h3 button{all:unset;cursor:pointer;padding:5px 0}.pt h3 button:hover{color:var(--hot)}.pt h3 button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.pt p{color:var(--mute)}.pt .st{margin-top:8px;color:var(--ink);font-weight:700;font-size:15px}.pt .st b{color:var(--hot);font-weight:700}
+.add{flex:none;width:44px;height:44px;padding:0;font-size:23px;background:var(--soft);color:var(--ink);box-shadow:none}.add[aria-pressed=true]{background:var(--hot);color:var(--on)}
+@media(max-width:1000px){.ps{row-gap:26px}.pt{background:var(--soft);border:2px solid var(--line);border-radius:2px;overflow:hidden;padding-bottom:18px}.pt .vis{border-radius:0}.pt .vis:hover,.pt .vis:focus-visible{outline-offset:-3px}.pt header,.pt>p{margin-inline:16px}.pt header{margin-top:14px}.add{background:var(--page)}}
+#none{padding:60px max(5vw,16px);font-weight:700;font-size:19px}
+#tray{font-size:16px;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:5;display:flex;gap:10px;align-items:center;background:#17131f;color:#fbefdc;padding:9px 10px 9px 18px;border-radius:2px;box-shadow:0 8px 24px #0005;border:2px solid var(--gold);width:max-content;max-width:calc(100vw - 20px);font-weight:700}#tray[hidden]{display:none}#tray .q{padding-inline:13px}#tray{flex-wrap:wrap}#tray>*{flex:none;max-width:100%}#tn{white-space:nowrap}
+</style>
+<main id="patterns"><section id="worlds" class="band"><div class="in"><h2>%%N%% patterns across 14 worlds</h2>
+<p class="lead">In every picture, the top strip plays without the trick and the bottom strip plays the same moment with it. Tap a picture to watch it large, slow it down and see how to build it. Press + to collect patterns for your coding agent.</p>
+<div id="map"></div></div></section>
+<div id="tool"><div class="in"><input id="q" type="search" placeholder="Search" aria-label="Search patterns"><select id="gen" aria-label="Fill the brief with ten first picks for a genre"><option value="">Genre</option></select><span id="cnt" aria-live="polite"></span></div></div>
+<div id="list"></div><p id="none" hidden>Nothing matches. Try a shorter word, such as jump, boss or retry.</p></main>
+<div id="tray" hidden><span id="tn"></span><button id="tc" class="g">Copy brief</button><button class="q" id="tx">Clear</button></div>
+
+<style>
+#play{padding-top:clamp(70px,9vw,130px)}#game{height:clamp(270px,40vw,520px);margin-top:28px;cursor:pointer;touch-action:pan-y}
+#pit{background:#2b2036;color:#fbefdc;padding:0 max(5vw,16px) clamp(34px,4vw,56px)}
+#msg{min-height:62px;padding:16px 0 10px;font-weight:700;font-size:18px;color:var(--gold);line-height:1.35}
+#bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}#pit button.q[aria-pressed=true]{background:var(--gold);color:#17131f}
+#keys{font-size:15px;color:#dccbe2}#pad{display:none;gap:10px;flex-wrap:wrap;margin-bottom:14px}#pad button{flex:1 0 auto;padding-inline:10px;height:76px;background:#4a3a58;color:#fff;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pad button.on{background:#7d6c8c}#pad .j{background:#c93a4c;flex:1.6 0 auto}#pad .j.on{background:#e88a8f}
+@media(pointer:coarse){#pad{display:flex}#keys{display:none}}
+#play>.in{padding-inline:max(5vw,16px);max-width:calc(1320px + 10vw)}
+</style>
+<section id="play"><div class="in"><h2>Now feel it in your thumbs</h2><p class="lead">One small level. Play it raw, then polished. The line under the picture tells you each time the game quietly helps you.</p></div>
+<canvas id="game" tabindex="0" role="img" aria-label="Playable platform level"></canvas>
+<div id="pit"><div class="in"><div id="msg">Scully is showing you the way. Press Play to take over.</div>
+<div id="pad"><button data-k="l">Left</button><button data-k="r">Right</button><button class="j" data-k="j">Jump</button></div>
+<div id="bar"><button id="go" class="g">Play</button><button class="q" id="raw" aria-pressed="false">Raw</button><button class="q" id="pol" aria-pressed="true">Polished</button><button class="q" id="one" hidden></button><span id="keys">Arrow keys run, Space jumps, Esc lets go of the keyboard</span></div></div></div></section>
+
+<style>
+#maker .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px clamp(28px,5vw,72px);align-items:center}
+.ctl{display:grid;gap:10px;margin-top:22px}.ctl label{display:grid;grid-template-columns:1fr auto;font-weight:700}.ctl input{grid-column:1/-1}.ctl output{color:var(--hot)}
+.pic{border-radius:2px;overflow:hidden;background:#231c2e}#arc{aspect-ratio:16/9}
+pre{margin:0;padding:16px 20px;color:#fbefdc;font:15px/1.65 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto}
+.cp{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap}.cp button{margin:0 16px 16px}
+@media(max-width:820px){#maker .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="maker" class="band"><div class="in"><div><h2>Design your own jump</h2><p class="lead">Choose how high and how long. The maths gives you gravity and launch speed for your engine.</p>
+<div class="ctl"><label for="jh">Height in tiles<output id="ojh"></output><input type="range" id="jh" min="1" max="5" step=".1" value="3"></label>
+<label for="jt">Time to the top<output id="ojt"></output><input type="range" id="jt" min=".2" max=".8" step=".01" value=".38"></label>
+<label for="jf">Fall gravity<output id="ojf"></output><input type="range" id="jf" min="1" max="3" step=".1" value="1.8"></label>
+<label for="jr">Run speed in tiles a second<output id="ojr"></output><input type="range" id="jr" min="3" max="14" step=".5" value="8"></label></div></div>
+<div class="pic"><canvas id="arc" role="img" aria-label="Scully jumping along the path you designed"></canvas><div class="cp"><pre id="jcode"></pre><button class="g" id="jcopy">Copy numbers</button></div></div></div></section>
+
+<style>
+#nineties{background:#4a2a3a}#nineties .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,90px);align-items:center}
+#tv{background:linear-gradient(#544a52,#2b252d);border-radius:2px;padding:clamp(14px,2vw,22px) clamp(14px,2vw,22px) 12px;box-shadow:inset 0 3px 0 #ffffff30,inset 0 -8px 0 #0004,0 14px 0 -4px #0003}
+#scr{position:relative;border-radius:2px/22px;overflow:hidden;box-shadow:inset 0 0 0 5px #120818;aspect-ratio:4/3;background:#120818}#crt{height:100%;image-rendering:pixelated}
+#scr::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 16%,#ffffff38,#fff0 42%),radial-gradient(ellipse at center,#0000 56%,#0000008c),repeating-linear-gradient(#0000 0 2px,#0000002e 2px 4px);border-radius:inherit;box-shadow:inset 0 0 34px #000a}
+#knob{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:12px 6px 2px}#knob i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a18fb0,#241630);box-shadow:0 2px 0 #0006}#knob u{width:9px;height:9px;border-radius:50%;background:#ff5c7a;margin-right:auto;box-shadow:0 0 10px #ff5c7a}
+#nineties dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px 36px;margin:28px 0 0}#nineties dt{font:400 27px/1 var(--px)}#nineties dd{margin:4px 0 0}
+@media(max-width:860px){#nineties .in{grid-template-columns:minmax(0,1fr)}#tv{max-width:480px}}
+</style>
+<section id="nineties" class="band"><div class="in"><div id="tv" aria-hidden="true"><div id="scr"><canvas id="crt" width="94" height="70"></canvas></div><div id="knob"><u></u><i></i><i></i></div></div>
+<div><h2>Why the 90s games still feel so good</h2><p class="lead">Limits pushed teams to spend their effort on what your hands touch.</p>
+<dl><div><dt>The screen answered at once</dt><dd>A console, a cable and a CRT added very little delay, and many action games ran at a full 60 frames a second in NTSC regions.</dd></div>
+<div><dt>Few buttons, many uses</dt><dd>Super Mario World is mostly run, jump and spin. Speed, height and timing give it depth.</dd></div>
+<div><dt>Rules never changed</dt><dd>There were no patches. The jump you learned in 1991 is the same jump today, so your hands still know it.</dd></div>
+<div><dt>Pixels had to be clear</dt><dd>Strong outlines, flat colour and bold poses told friend, foe and floor apart.</dd></div>
+<div><dt>Levels did the talking</dt><dd>Mega Man X drops you in a pit and lets you discover that you can climb the wall.</dd></div>
+<div><dt>Failure was quick</dt><dd>With no loading from a cartridge, you were running again in seconds. More tries means faster learning.</dd></div></dl></div></div></section>
+
+<style>
+#agents{background:#22344a;color:#fbefdc}#agents .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,90px);margin-top:36px}#agents h3{font-size:32px}
+#agents ol{padding-left:22px;margin:14px 0 22px}#agents li{margin-bottom:9px}#agents pre{background:#ffffff12;border-radius:2px;white-space:pre-wrap;padding:20px;margin:16px 0}
+@media(max-width:800px){#agents .g2{grid-template-columns:minmax(0,1fr)}}
+#src ul{columns:2 340px;gap:56px;padding-left:20px;margin:22px 0 0}#src li{margin-bottom:11px;break-inside:avoid}#src p{margin-top:28px;color:var(--mute)}#src{padding-bottom:130px}
+</style>
+<section id="agents" class="band"><div class="in"><h2>Hand it to your coding agent</h2><p class="lead">The guide holds all %%N%% patterns, their starting values and a way of working: read the game, mark what is missing, change one thing at a time, then ask you to play.</p>
+<div class="g2"><div><h3>Keep it in your project</h3><ol><li>Copy the full guide.</li><li>Save it as SKILL.md in a skills folder called second-nature, or as GAME_FEEL.md beside your code.</li><li>Ask your agent to use it.</li></ol><button id="full" class="g">Copy full guide</button><p id="gsz" style="margin-top:12px;font-size:15px"></p></div>
+<div><h3>Then ask for a review</h3><pre id="ask">Review this game with the Second Nature guide. First read the input, movement, camera and damage code. List which patterns are present, partly present or missing, with file and line. Then propose the five changes that would improve how it feels most. Put every number in one tuning file, give each change an on/off switch, and tell me what to try after each one.</pre><button id="cask" class="g">Copy request</button></div></div></div></section>
+<footer id="src" class="band"><div class="in"><h2>Learn from the people who worked it out</h2><ul>
+<li><a href="https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html">Celeste and Forgiveness</a>, Maddy Thorson</li>
+<li><a href="https://www.youtube.com/watch?v=Fy0aCDmgnxg">Juice it or lose it</a>, Martin Jonasson and Petri Purho</li>
+<li><a href="https://www.youtube.com/watch?v=AJdEqssNZ-U">The art of screenshake</a>, Jan Willem Nijman</li>
+<li><a href="https://www.youtube.com/watch?v=tu-Qe66AvtY">Juicing Your Cameras With Math</a>, Squirrel Eiserloh</li>
+<li><a href="https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers">Scroll Back: cameras in side-scrollers</a>, Itay Keren</li>
+<li><a href="https://gamedeveloper.com/design/appreciating-the-magic-and-power-of-hidden-game-mechanics">Hidden game mechanics</a>, on Jennifer Scheurle's GDC talk</li>
+<li><a href="https://gmtk.itch.io/platformer-toolkit">Platformer Toolkit</a>, Game Maker's Toolkit</li>
+<li>Game Feel: A Game Designer's Guide to Virtual Sensation, a book by Steve Swink</li></ul>
+<p>Starting values are common practice, so tune them by playing. Game names belong to their owners and appear as examples. The star is Scully, drawn from the real corgi of the same name. She is a very good girl.</p></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(1080px,100vw);max-width:100vw;max-height:100dvh;background:var(--page);color:var(--ink);border-radius:2px;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#12061ccc}
+@media(max-width:700px){dialog{width:100vw;height:100dvh;border-radius:0}}
+#big{aspect-ratio:200/142;width:min(100%,calc(62dvh*200/142));margin:auto}#stage{background:#170a22;position:relative}#x{position:absolute;right:12px;top:12px;width:46px;height:46px;padding:0;background:#17131fe6;color:#fff;font-size:20px;border-radius:50%}
+#scrub{display:block;height:34px;width:100%;padding:0 14px;accent-color:var(--gold)}
+#dc{display:flex;flex-wrap:wrap;gap:8px;padding:12px clamp(16px,3vw,32px) 0}#dc span{flex:1}#dc button{padding-inline:14px}#dc .q[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#dt{padding:18px clamp(16px,3vw,32px) 32px}#dt h2{font-size:clamp(38px,5vw,58px)}#dt>p{font-size:18px;margin-top:8px}
+#dt dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;margin:22px 0}#dt dt{font-weight:700;color:var(--hot)}#dt dd{margin:2px 0 0}@media(max-width:700px){#dc span{display:none}#dc button{flex:1 1 auto;padding-inline:6px;font-size:15px;white-space:nowrap}#dt dl{grid-template-columns:minmax(0,1fr)}}#da{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<dialog id="dlg" tabindex="-1" autofocus aria-labelledby="dn"><div id="stage"><canvas id="big"></canvas><button id="x" aria-label="Close">✕</button><input id="scrub" type="range" min="0" value="0" aria-label="Move through the scene"></div>
+<div id="dc"><button class="q" id="pp">Pause</button><button class="q" id="slow" aria-pressed="false">Slow motion</button><span></span><button class="q" id="pv">Previous</button><button class="q" id="nx">Next</button></div>
+<div id="dt"><h2 id="dn"></h2><p id="df"></p><dl id="dd"></dl><div id="da"><button id="dadd"></button><button class="q" id="dcp">Copy for an agent</button><button class="q" id="dplay">Feel it in the game</button></div></div></dialog>
+
+<script type="application/json" id="data">%%DATA%%</script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body></html>

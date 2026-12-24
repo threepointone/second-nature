@@ -1,0 +1,42 @@
+/* ===== The playable level. The same code runs the opening picture, with the corgi on autopilot. ===== */
+const Game=(cv,o={})=>{
+const T=16,ROWS=12,COLS=114,solid=new Uint8Array(COLS*ROWS),R=Math.random,rects=[];
+const S={coyote:1,buffer:1,corner:1,height:1,grav:1,accel:1,squash:1,dust:1,stop:1,shake:o.calm?0:1,cam:1,snd:1};
+const on=i=>S[i],tile=(q,r)=>q<0?1:q>=COLS||r<0||r>=ROWS?0:solid[r*COLS+q];
+const put=(a,b,top,bot=ROWS)=>{rects.push([a,b,top,bot]);for(let q=a;q<b;q++)for(let r=top;r<bot;r++)solid[r*COLS+q]=1};
+put(0,14,9);put(17,27,9);put(31,37,8);put(37,44,6);put(41,44,2,3);put(48,58,8);put(62,66,7,8);put(70,74,6,7);put(78,92,9);put(88,90,7,9);put(96,COLS,9);
+const spots=[[14,6],[15,5.4],[16,6],[20,8],[21,8],[28,5.6],[29,5],[30,5.4],[33,7],[45,3.4],[46,3],[47,3.8],[50,7],[51,7],[59,5.4],[60,5],[63,6],[64,6],[67,4],[68,3.8],[71,5],[72,5],[75,4.4],[76,4.8],[81,8],[82,8],[93,5.8],[94,5.6],[99,8],[100,8],[101,8]];
+let coins,mobs,p,cam,fx,trauma=0,freeze=0,tick=0,won=0,saves=0,streak=0,sT=0,live=false,tag=null,jp=false,ai={w:0,h:0};const key={l:0,r:0,j:0};
+const reset=()=>{coins=spots.map(([x,y])=>({x:x*T+8,y:y*T+8,on:1}));mobs=[[23,9,18,26,'v'],[53,8,49,57,'r'],[83,9,79,87,'g']].map(([x,y,a,b,k])=>({x:x*T,y:y*T,a:a*T,b:b*T,d:-1,dead:0,k}));p={x:40,y:9*T,vx:0,vy:0,g:1,f:1,jt:-99,left:-99,sx:1,sy:1,ph:0,safe:40,safeY:9*T,cut:0};cam=null;fx=[];won=0};reset();
+const say=t=>o.say&&o.say(t),ms=f=>Math.round(f*1000/60),label=s=>{if(!tag||tick-tag.t>50)tag={s,t:tick,x:p.x,y:p.y}};
+const sfx=f=>{if(live&&on('snd'))f()},add=(k,x,y,q)=>{if(on('dust'))fx.push({k,x,y,t:tick,q})};
+const W2=5,HT=13,hits=(x,y)=>{for(let i=Math.floor((x-W2)/T);i<=Math.floor((x+W2-.01)/T);i++)for(let j=Math.floor((y-HT)/T);j<=Math.floor((y-.01)/T);j++)if(tile(i,j))return true;return false};
+const jump=()=>{p.vy=-4.1;p.g=0;p.jt=-99;p.cut=0;p.left=-99;if(on('squash')){p.sx=.78;p.sy=1.24}add('puff',p.x,p.y,{n:5});sfx(()=>tone(260,620,.13))};
+const die=()=>{add('burst',p.x,Math.min(p.y,190),{n:16,cols:['#fff',ROSE],floor:1e9});if(on('shake'))trauma=.6;sfx(()=>{tone(300,70,.28,'sawtooth');thud(.15)});Object.assign(p,{x:p.safe,y:p.safeY,vx:0,vy:0,g:1,jt:-99,left:-99});streak=0;ai={w:0,h:0};if(on('squash')){p.sx=.55;p.sy=1.4}};
+const below=(x,y)=>{for(let r=Math.floor(y/T);r<ROWS;r++)if(tile(Math.floor(x/T),r))return true;return false};
+const think=()=>{key.l=0;key.r=1;const was=key.j,gap=p.g&&!below(p.x+W2+3,p.y),wall=p.g&&hits(p.x+13,p.y-1),mob=p.g&&mobs.some(m=>!m.dead&&m.x>p.x&&m.x-p.x<40&&abs(m.y-p.y)<8);if(gap&&!ai.w)ai.w=R()<.45?6+(R()*3|0):1;if(ai.w&&--ai.w===0)ai.h=30;if((wall||mob)&&!ai.w&&p.g)ai.h=mob?14:26;if(!p.g&&p.vy>0&&!ai.w&&below(p.x,p.y)&&!below(p.x+20,p.y)&&p.x<77*T&&p.x>58*T){key.r=0;if(p.vx>.6)key.l=1}key.j=ai.h>0?1:0;if(ai.h)ai.h--;if(key.j&&!was)jp=true};
+const step=()=>{tick++;if(won&&--won===0)reset();if(freeze>0){freeze--;return}if(!live)think();if(won){key.r=key.l=key.j=0;jp=false}
+ const dir=key.r-key.l,max=2;if(on('accel')){const g=dir*max,a=dir?(dir*p.vx<0?.5:.25):p.g?.35:.12;p.vx+=cl(g-p.vx,-a,a)}else p.vx=dir*max;if(dir){if(dir!==p.f&&p.g)add('puff',p.x,p.y,{n:3});p.f=dir}if(p.g)p.left=tick;
+ if(jp){p.jt=tick;const late=tick-p.left;if(p.g)jump();else if(p.vy>=0&&p.left>0&&late<=(on('coyote')?6:10)){if(on('coyote')){saves++;jump();label(`Coyote time, ${ms(late)} ms`);say(`Jumped ${ms(late)} ms after leaving the ledge. Coyote time allowed it.`)}else say(`Pressed ${ms(late)} ms after the ledge. Coyote time would have saved you.`)}jp=false}
+ if(on('height')&&!key.j&&p.vy<-1.4&&!p.cut&&!p.g){p.vy*=.45;p.cut=1}let g=.183;if(on('grav')){if(p.vy>.5)g*=1.7;else if(key.j&&abs(p.vy)<.6)g*=.5}if(!p.g)p.vy=Math.min(p.vy+g,5);
+ const nx=p.x+p.vx;if(hits(nx,p.y)){const s=Math.sign(p.vx);while(!hits(p.x+s*.5,p.y))p.x+=s*.5;p.vx=0}else p.x=nx;
+ if(p.g){if(!hits(p.x,p.y+1)){p.g=0;p.vy=0}}else{const ny=p.y+p.vy;if(!hits(p.x,ny))p.y=ny;else if(p.vy<0){let n=0;for(let i=1;i<=6&&!n;i++)for(const s of[1,-1])if(!hits(p.x+s*i,ny)){n=s*i;break}if(n&&on('corner')){p.x+=n;p.y=ny;saves++;label('Corner correction');say(`Clipped a corner and slid ${abs(n)} px around it.`)}else{if(n)say('Bonked on the very corner. Corner correction would have slid you past.');p.vy=0;sfx(()=>tone(140,90,.07))}}
+  else{while(!hits(p.x,p.y+.25))p.y+=.25;p.y=Math.round(p.y);const v=p.vy;p.g=1;p.vy=0;if(on('squash')){p.sx=1+v*.06;p.sy=1-v*.06}add('puff',p.x,p.y,{n:6});sfx(()=>thud(.05,.06));const early=tick-p.jt;if(early<=(on('buffer')?7:9)&&early>0){if(on('buffer')){saves++;say(`Pressed ${ms(early)} ms before landing. The buffer remembered.`);label('Jump buffer');jump()}else say(`Pressed ${ms(early)} ms too early, so nothing happened. A buffer would have jumped.`)}p.jt=-99}}
+ if(p.g){const q=Math.floor(p.x/T),r=Math.floor(p.y/T);if(tile(q-1,r)&&tile(q,r)&&tile(q+1,r)&&!mobs.some(m=>!m.dead&&abs(m.x-p.x)<50)){p.safe=p.x;p.safeY=p.y}}
+ p.x=cl(p.x,8,COLS*T-10);p.ph+=abs(p.vx)*.2;p.sx+=(1-p.sx)*.2;p.sy+=(1-p.sy)*.2;if(sT&&--sT===0)streak=0;
+ for(const q of coins)if(q.on&&abs(q.x-p.x)<13&&abs(q.y-p.y+7)<14){q.on=0;add('burst',q.x,q.y,{n:7,cols:[GOLD,'#fff'],sp:2,floor:1e9});const n=[0,2,4,7,9,12,14,16][Math.min(streak++,7)];sT=50;if(streak===3)label('Rising notes');sfx(()=>{const f=660*2**(n/12);tone(f,f,.07);tone(f*1.5,f*1.5,.14,'square',.04,.06)})}
+ for(const m of mobs){if(m.dead){m.dead++;continue}m.x+=m.d*.35;if(m.x<m.a||m.x>m.b)m.d*=-1;if(abs(m.x-p.x)<13&&p.y>m.y-14&&p.y-HT<m.y){if(p.vy>0&&p.y<m.y-1){m.dead=1;p.vy=key.j?-4:-3;p.g=0;p.cut=1;p.jt=-99;p.left=-99;if(on('stop')){freeze=6;label('Hit stop, 6 frames')}if(on('shake'))trauma=.55;if(on('squash')){p.sx=.8;p.sy=1.24}add('burst',m.x,m.y-6,{n:18,cols:[SL[m.k][0],SL[m.k][1],'#fff'],sp:4,floor:m.y-1});sfx(()=>{thud(.25);tone(520,120,.16)})}else{say('A slime bumped Scully. Land on top of it instead.');die();break}}}
+ if(p.y>ROWS*T+20)die();
+ if(!won&&p.x>106*T){won=140;say(saves?`Scully made it! The game quietly helped her ${saves} time${saves>1?'s':''}.`:'Scully made it, with no help at all!');saves=0;add('conf',p.x,p.y-40,{});sfx(()=>[523,659,784,1046].forEach((f,i)=>tone(f,f,.16,'square',.05,i*.1)))}
+ trauma=Math.max(0,trauma-.03);fx=fx.filter(f=>tick-f.t<95)};
+const draw=()=>{const b=cv.getBoundingClientRect();if(!b.width)return;const k=.81,VH=o.hero?Math.max(300,225*b.height/b.width):Math.max(226,232*b.height/b.width),w=VH*b.width/b.height,lw=Math.round(w*k),lh=Math.round(VH*k),mm=Math.max(1,Math.min(4,Math.round(b.width*Math.min(devicePixelRatio||1,2)/lw)));if(cv.width!==lw*mm||cv.height!==lh*mm){cv.width=lw*mm;cv.height=lh*mm}
+ const im=pix(lw,lh,k,pal(o.world?.()||'Forgiveness',o.hero||!(S.squash===0&&S.dust===0&&S.cam===0)?1:0),()=>{GT=tick;const gy=VH-(o.hero?46:40)-9*T,lim=COLS*T-w;
+ const want=p.x-w*.5+(on('cam')?p.f*w*(o.hero?.1:.13):0);cam=cam==null||!on('cam')?want:cam+(want-cam)*.055;const cx=cl(cam,-(o.hero?200:0),lim),ty=on('cam')?0:(p.y-9*T)*.45,[dx,dy]=trauma?[sin(tick*1.9)*trauma**2*7,cos(tick*2.7)*trauma**2*7]:[0,0];
+ bg(cx*.9,w,VH,{hz:gy+9*T+10,u:o.hero?2.1:1.7,sx:.72,sy:gy+(o.hero?58:46),cy:o.hero?2.2:1,dim:o.hero});c.save();c.translate(-cx+dx,gy-ty+dy);
+ for(const[a,z,top,bot]of rects){let X=a*T,W3=(z-a)*T;if(a===0){X-=260;W3+=260}if(z===COLS)W3+=300;if(X>cx+w+20||X+W3<cx-20)continue;if(bot===ROWS){const l=Math.max(X,cx-20),r=Math.min(X+W3,cx+w+20);land(l>X?l-((l-X)%17):X,top*T,r-(l>X?l-((l-X)%17):X),160)}else if(bot-top===1)block(X,top*T,W3,T);else land(X,top*T,W3,(bot-top)*T)}
+ flag(103*T,9*T,62);for(const q of coins)if(q.on&&q.x>cx-9&&q.x<cx+w+9)coin(q.x,q.y+sin(tick*.06+q.x)*1.4,{s:.86});
+ for(const m of mobs)if(m.dead<16&&m.x>cx-30&&m.x<cx+w+30)slime(m.x,m.y,{s:.86,col:m.k,sx:m.dead?1.4:1,sy:m.dead?.35:1,eye:m.dead?'x':'o',fl:freeze&&m.dead?'#fff':0,lk:m.d,a:m.dead?1-m.dead/18:1});
+ const sq=on('squash');corgi(p.x,p.y,{s:.86,f:p.f,ph:p.ph,air:!p.g,still:p.g&&abs(p.vx)<.1,sx:sq?p.sx:1,sy:sq?p.sy:1,flow:sq?cl(.2+abs(p.vx)*.4):0,r:sq&&!p.g?cl(p.vy*.05,-.16,.2):0,eye:won?'h':'o'});
+ for(const f of fx){const a=tick-f.t;f.k==='puff'?puff(a,f.x,f.y,f.q):f.k==='burst'?burst(a,f.x,f.y,{seed:f.t%97,...f.q}):confetti(a,f.x,f.y,40)}
+ if(o.hero&&tag){const a=tick-tag.t;if(a<80)al(1-ph(a,62,80),()=>at(tag.x,tag.y-54-eo(ph(a,0,20))*8,()=>pill(tag.s,0,0,INK,'#ffe07a',Math.min(12,16*VH/b.height)),1))}c.restore()});blit(cv.getContext('2d'),im,0,0,mm)};
+return{step,draw,S,key,reset(){reset();saves=0;key.l=key.r=key.j=0},press(){jp=true},get live(){return live},set live(v){live=v},T,P:()=>p}};
