@@ -2,6 +2,7 @@
   "name": "second-nature",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "139 patterns that make games feel good, each one animated.",
   "scripts": {
     "build": "node build.js",

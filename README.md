@@ -32,3 +32,7 @@ There is no framework. Everything is plain JavaScript on a canvas.
 | `src/shared.js` | The agent guide text |
 
 To add a pattern, add it to `src/data.js` and add a scene with the matching id to one of the scene files.
+
+## Licence
+
+MIT
