@@ -1,3 +1,5 @@
+[![Scully the corgi leaping off a ledge at sunset in a pixel-art level, under the title Second Nature](public/card.png)](https://secondnature.sunilpai.dev)
+
 # Second Nature
 
 139 patterns that make games feel good: coyote time, hit stop, fair combat, camera, sound and more. Each one is a looping pixel-art scene that plays without the trick and then with it. Starring Scully.
